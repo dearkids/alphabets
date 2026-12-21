@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b3fa8">
+<title>Find the pair · Dear Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Courier+Prime:wght@700&family=EB+Garamond:ital,wght@1,600&family=Patrick+Hand&family=Playwrite+IN&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://dearkids.github.io/dearkids.css">
+<style>
+.hidden{display:none!important}
+h2{font-size:17px;color:var(--ink2);font-weight:700;margin:14px 2px 8px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;min-height:96px;border:3px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px}
+.opt .sm{font-size:28px;font-weight:800;color:var(--accent);line-height:1.1;white-space:nowrap}
+.opt .tx{font-size:13px;color:var(--ink2);font-weight:600}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.opt.on::after{content:"\2713";position:absolute;top:5px;right:6px;width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--card);font:700 14px/22px system-ui,sans-serif;text-align:center}
+.go{display:block;width:100%;margin-top:20px;min-height:64px;border:0;border-radius:22px;background:var(--accent);color:var(--card);font:inherit;font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.go.alt{background:var(--card);color:var(--accent);border:2px solid var(--line)}
+.fonts{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.fbtn{position:relative;height:68px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 5px;font:inherit;overflow:hidden}
+.fbtn .ic{line-height:1;height:42px;display:flex;align-items:center;justify-content:center;color:var(--accent);overflow:hidden;width:100%}
+.fbtn .nm{font-size:11px;color:var(--ink2);font-weight:600;line-height:1}
+.fbtn.on{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 2px var(--accent-bg)}
+.fbtn:not(.on) .ic{opacity:.35}
+.fnote{font-size:13px;color:var(--ink2);margin:6px 2px 0;text-align:center;min-height:18px}
+.mini{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;margin-left:6px;border:2px solid var(--line);border-radius:15px;background:var(--card);color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;vertical-align:middle}
+/* play */
+.dots{flex:1;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:7px;background:var(--line)}
+.dots i.ok{background:#f5b301} .dots i.meh{background:#9aa3c7} .dots i.now{outline:3px solid var(--accent);outline-offset:1px}
+.ask{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--card);border:3px solid var(--line);border-radius:28px;height:170px;margin-bottom:12px;cursor:pointer}
+.ask .q{font-size:120px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;height:150px;color:#e5484d;min-width:110px;text-align:center}
+.ask .q.lo{color:#3b82f6}
+.ask .side{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ask .pic{font-size:56px;line-height:1}
+.ask .hint{font-size:16px;color:var(--ink2);font-weight:600}
+.msg{height:38px;text-align:center;font-size:24px;font-weight:800;color:var(--ok)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{height:96px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;border:3px solid var(--line);border-radius:22px;background:var(--card);font:inherit;font-size:62px;font-weight:800;line-height:1;cursor:pointer;color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.ch.lo{color:#3b82f6} .ch.up{color:#e5484d}
+@media (prefers-color-scheme:dark){.ask .q{color:#ff7b80}.ask .q.lo,.ch.lo{color:#7fb0ff}.ch.up{color:#ff7b80}}
+.ch:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.ch.right{border-color:var(--ok);background:rgba(31,169,113,.15);animation:pop .4s}
+.ch.wrong{border-color:var(--bad);opacity:.35;animation:shake .4s}
+.ch:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* result */
+.res{text-align:center;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px 14px}
+.res .stars{font-size:58px;letter-spacing:6px}
+.res .score{font-size:52px;font-weight:800;color:var(--accent);line-height:1.1}
+.res .again{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}
+.res .again span{font-size:26px;font-weight:800;border-radius:12px;padding:2px 12px;background:var(--accent-bg);color:var(--accent)}
+#party{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#party span{position:absolute;top:-60px;font-size:34px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (max-width:340px){.ch{height:84px}.ask{height:150px}.ask .q{height:136px}.fonts{gap:4px}.fbtn .nm{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.ch.right,.ch.wrong{animation:none}#party{display:none}}
+</style>
+<style>@media (max-width:400px){.ibtn.dk .tx{display:none}}</style>
+</head>
+<body>
+<div id="party"></div>
+<main>
+<div class="topbar">
+  <a class="ibtn" id="back" href="index.html" aria-label="Back"><span class="em">⬅️</span></a>
+  <a class="ibtn" href="index.html" aria-label="Home" id="home"><span class="em">🏠</span></a>
+  <div class="dots hidden" id="dots"></div>
+  <span class="sp" id="sp"></span>
+  <a class="ibtn dk" id="dk" href="https://dearkids.github.io/" aria-label="Dear Kids"><span class="em">🌈</span><span class="tx">Dear Kids</span></a>
+  <button class="ibtn" id="snd" aria-label="Sound on or off"><span class="em">🔊</span></button>
+</div>
+
+<section id="setup">
+  <div class="lead" aria-hidden="true">🎯</div>
+  <h1>Find the pair</h1>
+  <p class="sub">See one letter, find its big or small friend.</p>
+  <h2>Show</h2>
+  <div class="opts" id="o-mode">
+    <button class="opt" data-v="up"><span class="sm">A → a</span><span class="tx">find small</span></button>
+    <button class="opt" data-v="lo"><span class="sm">a → A</span><span class="tx">find big</span></button>
+    <button class="opt" data-v="mix"><span class="sm">🔀</span><span class="tx">mixed</span></button>
+  </div>
+  <h2>Choices</h2>
+  <div class="opts" id="o-n">
+    <button class="opt" data-v="3"><span class="sm">● ● ●</span><span class="tx">3</span></button>
+    <button class="opt" data-v="6"><span class="sm">●●●<br>●●●</span><span class="tx">6</span></button>
+    <button class="opt" data-v="9"><span class="sm">9</span><span class="tx">many</span></button>
+  </div>
+  <h2>Letters</h2>
+  <div class="opts" id="o-set">
+    <button class="opt" data-v="5"><span class="sm">A – E</span><span class="tx">first 5</span></button>
+    <button class="opt" data-v="10"><span class="sm">A – J</span><span class="tx">first 10</span></button>
+    <button class="opt" data-v="26"><span class="sm">A – Z</span><span class="tx">all 26</span></button>
+  </div>
+  <h2>Letter styles <button class="mini" id="allF">All</button><button class="mini" id="oneF">Round only</button></h2>
+  <div class="fonts" id="o-fonts"></div>
+  <p class="fnote" id="fnote"></p>
+  <button class="go" id="start">▶ Play</button>
+</section>
+
+<section id="play" class="hidden">
+  <div class="ask" id="ask" role="button" aria-label="Hear it again">
+    <div class="q" id="q">A</div>
+    <div class="side"><div class="pic" id="pic">🍎</div><div class="hint" id="hint">find small</div></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="choices" id="choices"></div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="res">
+    <div class="stars" id="stars">⭐⭐⭐</div>
+    <div class="score" id="score">10 / 10</div>
+    <p class="sub" id="rsub"></p>
+    <div id="againBox"><p class="sub" style="margin:0">Let's practise these again:</p><div class="again" id="again"></div></div>
+  </div>
+  <button class="go" id="replay">▶ Play again</button>
+  <button class="go alt" id="change">⚙️ Change game</button>
+</section>
+</main>
+<script src="letters.js"></script>
+<script>
+var cfg=store("mykids-pairquiz")||{};
+cfg.mode=cfg.mode||"up"; cfg.n=cfg.n||6; cfg.set=cfg.set||26;
+var IDS=FONTS.map(function(F){return F.id});
+cfg.fonts=(cfg.fonts||IDS).filter(function(id){return IDS.indexOf(id)>=0}); if(!cfg.fonts.length) cfg.fonts=IDS.slice();
+function fontById(id){return FONTS[IDS.indexOf(id)]}
+function rndF(exclude){var a=cfg.fonts.filter(function(id){return id!==exclude});if(!a.length)a=cfg.fonts;return fontById(a[Math.floor(Math.random()*a.length)])}
+var ROUND=10, G=null, busy=false;
+var $=function(id){return document.getElementById(id)};
+
+function drawSetup(){
+  [["o-mode","mode"],["o-n","n"],["o-set","set"]].forEach(function(p){
+    document.querySelectorAll("#"+p[0]+" .opt").forEach(function(b){
+      var v=p[1]==="mode"?b.dataset.v:+b.dataset.v;
+      b.classList.toggle("on",cfg[p[1]]===v);
+      b.onclick=function(){cfg[p[1]]=v;store("mykids-pairquiz",cfg);drawSetup()};
+    });
+  });
+  drawFonts();
+}
+var fbox=document.getElementById("o-fonts");
+FONTS.forEach(function(F){var b=fontButton(F);b.setAttribute("aria-pressed","false");
+  b.onclick=function(){var k=cfg.fonts.indexOf(F.id);
+    if(k>=0){if(cfg.fonts.length===1)return;cfg.fonts.splice(k,1)}else cfg.fonts.push(F.id);
+    store("mykids-pairquiz",cfg);drawFonts()};fbox.appendChild(b)});
+function drawFonts(){
+  fbox.querySelectorAll(".fbtn").forEach(function(b){var on=cfg.fonts.indexOf(b.dataset.id)>=0;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  document.getElementById("fnote").textContent=cfg.fonts.length===1?"Every letter in one style.":"Mixed styles: the pair will look different!";
+}
+document.getElementById("allF").onclick=function(){cfg.fonts=IDS.slice();store("mykids-pairquiz",cfg);drawFonts()};
+document.getElementById("oneF").onclick=function(){cfg.fonts=["round"];store("mykids-pairquiz",cfg);drawFonts()};
+function screen(name){
+  ["setup","play","result"].forEach(function(s){$(s).classList.toggle("hidden",s!==name)});
+  $("dots").classList.toggle("hidden",name!=="play");
+  $("sp").classList.toggle("hidden",name==="play");
+  $("home").classList.toggle("hidden",name==="play");
+  $("dk").classList.toggle("hidden",name==="play");
+  window.scrollTo(0,0);
+}
+$("back").onclick=function(e){
+  if(!$("setup").classList.contains("hidden")) return; // normal link back to English menu
+  e.preventDefault();
+  try{speechSynthesis.cancel()}catch(x){}
+  screen("setup");drawSetup();
+};
+
+function start(list){
+  var pool=list||[],letters=LETTERS.slice(0,cfg.set).map(function(L){return L[0]});
+  var bag=[];
+  while(pool.length<ROUND){
+    if(!bag.length) bag=shuffle(letters);
+    var x=bag.shift(); if(pool[pool.length-1]===x&&bag.length){bag.push(x);x=bag.shift()}
+    pool.push(x);
+  }
+  G={qs:shuffle(pool).slice(0,ROUND).map(function(up){
+      var showUp=cfg.mode==="up"||(cfg.mode==="mix"&&Math.random()<.5);
+      return {up:up,showUp:showUp};
+    }),i:0,res:[],miss:[]};
+  var d=$("dots");d.innerHTML="";for(var k=0;k<ROUND;k++)d.appendChild(document.createElement("i"));
+  screen("play");ask();
+}
+function ask(){
+  busy=false;
+  var Q=G.qs[G.i],L=LETTERS.find(function(x){return x[0]===Q.up});
+  var shown=Q.showUp?Q.up:Q.up.toLowerCase(), want=Q.showUp?Q.up.toLowerCase():Q.up;
+  Q.wrong=0;
+  Q.pf=rndF();
+  $("q").textContent=shown;$("q").className="q"+(Q.showUp?"":" lo");setFont($("q"),Q.pf,innerWidth<=340?100:120);
+  $("pic").textContent=L[2];
+  $("hint").textContent=Q.showUp?"find small":"find big";
+  $("msg").textContent="";
+  [].forEach.call($("dots").children,function(el,k){el.className=k<G.i?(G.res[k]?"ok":"meh"):(k===G.i?"now":"")});
+  /* choices: the answer, look-alikes first, then other letters */
+  var inSet=LETTERS.slice(0,cfg.set).map(function(x){return Q.showUp?x[0].toLowerCase():x[0]});
+  var all=LETTERS.map(function(x){return Q.showUp?x[0].toLowerCase():x[0]});
+  var pick=[want], look=(LOOKALIKE[want]||"").split("");
+  shuffle(look).forEach(function(c){if(pick.length<Math.min(cfg.n,3)&&pick.indexOf(c)<0&&(cfg.n>3||Math.random()<.6))pick.push(c)});
+  shuffle(inSet).concat(shuffle(all)).forEach(function(c){if(pick.length<cfg.n&&pick.indexOf(c)<0)pick.push(c)});
+  var box=$("choices");box.innerHTML="";
+  shuffle(pick).forEach(function(c){
+    var b=document.createElement("button");b.className="ch "+(Q.showUp?"lo":"up");b.textContent=c;
+    setFont(b,c===want?rndF(Q.pf.id):rndF(),innerWidth<=340?54:62);
+    b.onclick=function(){tap(b,c===want)};box.appendChild(b);
+  });
+  setTimeout(function(){sayQ()},250);
+}
+function sayQ(){var Q=G.qs[G.i];say(Q.showUp?"Big "+Q.up+". Find small "+Q.up:"Small "+Q.up+". Find big "+Q.up)}
+$("ask").onclick=function(){if(G)sayQ()};
+function tap(b,ok){
+  if(busy||b.disabled) return;
+  var Q=G.qs[G.i];
+  if(ok){
+    busy=true;b.classList.add("right");
+    document.querySelectorAll(".ch").forEach(function(x){x.disabled=true});
+    var perfect=!Q.wrong;G.res[G.i]=perfect;if(!perfect)G.miss.push(Q.up);
+    $("msg").textContent=perfect?["Super! 🎉","Yes! 🌟","Well done! 👏","Great! ✨"][Math.floor(Math.random()*4)]:"You found it! 👍";
+    beep([660,880],.1);
+    say("Big "+Q.up+", small "+Q.up+". "+Q.up+" for "+LETTERS.find(function(x){return x[0]===Q.up})[1]);
+    setTimeout(next,2000);
+  }else{
+    Q.wrong++;b.classList.add("wrong");b.disabled=true;beep([220,170],.13,"square",.06);
+    if(Q.wrong===1) $("msg").textContent="Try again 🙂";
+  }
+}
+function next(){G.i++;if(G.i<ROUND)ask();else finish()}
+function finish(){
+  var good=G.res.filter(Boolean).length,stars=good>=9?3:good>=6?2:good>0?1:0;
+  $("stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("score").textContent=good+" / "+ROUND;
+  $("rsub").textContent=stars===3?"Amazing! You know your letters!":stars===2?"Very good! Keep going!":"Good try! Let's play again.";
+  var a=$("again");a.innerHTML="";
+  var uniq=G.miss.filter(function(x,k){return G.miss.indexOf(x)===k});
+  $("againBox").classList.toggle("hidden",!uniq.length);
+  uniq.forEach(function(x){var s=document.createElement("span");s.textContent=x+" "+x.toLowerCase();a.appendChild(s)});
+  screen("result");beep([523,659,784,1046],.13,"triangle");
+  if(stars>=2)party(stars===3?28:14);
+  say(stars>=2?"Well done!":"Good try!");
+}
+function party(n){
+  var p=$("party"),E=["🎉","⭐","🎈","🌟","🍭","🎊"];
+  for(var k=0;k<n;k++){var s=document.createElement("span");s.textContent=E[k%E.length];
+    s.style.left=Math.random()*95+"vw";s.style.animationDelay=(Math.random()*1.2)+"s";p.appendChild(s)}
+  setTimeout(function(){p.innerHTML=""},4000);
+}
+$("start").onclick=function(){start()};
+$("replay").onclick=function(){start(G.miss.filter(function(x,k){return G.miss.indexOf(x)===k}))};
+$("change").onclick=function(){screen("setup");drawSetup()};
+soundBtn($("snd"));
+drawSetup();
+</script>
+</body>
+</html>

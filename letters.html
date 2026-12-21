@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b3fa8">
+<title>Big &amp; small letters · Dear Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Courier+Prime:wght@700&family=EB+Garamond:ital,wght@1,600&family=Patrick+Hand&family=Playwrite+IN&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://dearkids.github.io/dearkids.css">
+<style>
+.chips{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.chip{min-height:44px;min-width:56px;padding:0 12px;border:2px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer;overflow:hidden}
+.pair{display:flex;align-items:baseline;justify-content:center;gap:26px;line-height:1;height:150px}
+.big,.small{font-family:var(--f);font-weight:var(--w);font-style:var(--s);font-size:calc(140px*var(--k));line-height:1}
+.card{--f:"Baloo 2";--w:800;--k:1;--s:normal}
+.word{font-family:var(--f);font-style:var(--s);font-size:calc(30px*var(--wk,1))}
+.fonts{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 12px}
+.fbtn{position:relative;height:68px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 5px;font:inherit;overflow:hidden}
+.fbtn .ic{line-height:1;height:42px;display:flex;align-items:center;justify-content:center;color:var(--accent);overflow:hidden;width:100%}
+.fbtn .nm{font-size:11px;color:var(--ink2);font-weight:600;line-height:1}
+.fbtn.on{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 2px var(--accent-bg)}
+.cmp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.cmp button{height:60px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px;line-height:1}
+.cmp button.on{border-color:var(--accent)}
+.cmp-t{font-size:13px;color:var(--ink2);text-align:center;margin:10px 0 0;font-weight:600}
+.big{color:#e5484d} .small{color:#3b82f6}
+@media (prefers-color-scheme:dark){.big{color:#ff7b80}.small{color:#7fb0ff}}
+.pic{font-size:72px;line-height:1.1;margin-top:8px}
+.word{font-weight:700;line-height:1.5;height:46px;display:flex;align-items:center}
+.word b{color:var(--accent)}
+.card.pop .pair{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.7);opacity:.3}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.nav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.nav .ibtn{min-width:76px;min-height:60px;border-radius:20px}
+.nav .ibtn .em{font-size:30px}
+.nav .mid{flex:1;text-align:center;color:var(--ink2);font-size:16px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}
+.grid button{aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;padding:0}
+.grid button.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+@media (max-width:340px){.card{height:300px}.big,.small{font-size:calc(118px*var(--k))}.fonts{gap:4px}.fbtn .nm{font-size:10px}}
+</style>
+<style>@media (max-width:400px){.ibtn.dk .tx{display:none}}</style>
+</head>
+<body>
+<main>
+<div class="topbar">
+  <a class="ibtn" href="index.html" aria-label="Back"><span class="em">⬅️</span></a>
+  <a class="ibtn" href="index.html" aria-label="Home"><span class="em">🏠</span></a>
+  <span class="sp"></span>
+  <a class="ibtn dk" href="https://dearkids.github.io/" aria-label="Dear Kids"><span class="em">🌈</span><span class="tx">Dear Kids</span></a>
+  <button class="ibtn" id="order" aria-label="Order"><span class="em">🔢</span></button>
+  <button class="ibtn" id="snd" aria-label="Sound on or off"><span class="em">🔊</span></button>
+</div>
+<div class="chips" id="view">
+  <button class="chip" data-v="both">A a</button>
+  <button class="chip" data-v="big">A</button>
+  <button class="chip" data-v="small">a</button>
+</div>
+<div class="fonts" id="fonts" aria-label="Letter style"></div>
+<div class="card" id="card" role="button" aria-label="Say the letter">
+  <div class="pair"><span class="big" id="big">A</span><span class="small" id="small">a</span></div>
+  <div class="pic" id="pic">🍎</div>
+  <div class="word" id="word"><b>A</b>pple</div>
+</div>
+<p class="cmp-t">Same letter, different styles</p>
+<div class="cmp" id="cmp"></div>
+<div class="nav">
+  <button class="ibtn" id="prev" aria-label="Previous"><span class="em">◀️</span></button>
+  <div class="mid" id="pos">1 / 26</div>
+  <button class="ibtn" id="next" aria-label="Next"><span class="em">▶️</span></button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="foot">Tap the card to hear it. Swipe left or right.</p>
+</main>
+<script src="letters.js"></script>
+<script>
+var st=store("mykids-letters")||{};
+var view=st.view||"both", random=!!st.random, seq=[], i=0;
+var font=FONTS.find(function(x){return x.id===st.font})||FONTS[0];
+function build(){var a=LETTERS.map(function(_,k){return k});seq=random?shuffle(a):a}
+function cur(){return LETTERS[seq[i]]}
+function save(){store("mykids-letters",{view:view,random:random,at:cur()[0],font:font.id})}
+function show(speak){
+  var L=cur(),up=L[0],lo=up.toLowerCase();
+  document.getElementById("big").textContent=up;
+  document.getElementById("small").textContent=lo;
+  document.getElementById("big").style.display=view==="small"?"none":"";
+  document.getElementById("small").style.display=view==="big"?"none":"";
+  document.getElementById("pic").textContent=L[2];
+  var cs=document.getElementById("card").style;
+  cs.setProperty("--f",font.f);cs.setProperty("--w",font.w);cs.setProperty("--k",font.k);cs.setProperty("--wk",font.wk);cs.setProperty("--s",font.s);
+  document.querySelectorAll("#fonts .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.id===font.id)});
+  document.querySelectorAll("#cmp button").forEach(function(x){
+    var F=FONTS[+x.dataset.n];x.textContent=view==="big"?up:view==="small"?lo:up+lo;
+    x.style.fontSize=Math.round((view==="both"?26:30)*F.k)+"px";x.classList.toggle("on",F===font)});
+  var w=L[1],k=w.toUpperCase().indexOf(up),wd=document.getElementById("word");
+  wd.innerHTML="";
+  wd.appendChild(document.createTextNode(w.slice(0,k)));
+  var b=document.createElement("b");b.textContent=w.charAt(k);wd.appendChild(b);
+  wd.appendChild(document.createTextNode(w.slice(k+1)));
+  document.getElementById("pos").textContent=(i+1)+" / 26";
+  var c=document.getElementById("card");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  document.querySelectorAll("#view .chip").forEach(function(x){x.classList.toggle("on",x.dataset.v===view)});
+  document.querySelectorAll("#grid button").forEach(function(x){x.classList.toggle("on",x.dataset.k==seq[i])});
+  document.getElementById("order").querySelector(".em").textContent=random?"🎲":"🔢";
+  save();
+  if(speak) sayIt();
+}
+function sayIt(){var L=cur();say(L[0]+". "+L[0]+" for "+L[1])}
+function step(d){i=(i+d+26)%26;show(true)}
+document.getElementById("prev").onclick=function(){step(-1)};
+document.getElementById("next").onclick=function(){step(1)};
+document.getElementById("card").onclick=sayIt;
+document.querySelectorAll("#view .chip").forEach(function(x){x.onclick=function(){view=x.dataset.v;show(false)}});
+document.getElementById("order").onclick=function(){var at=seq[i];random=!random;build();i=random?0:at;show(false)};
+soundBtn(document.getElementById("snd"));
+FONTS.forEach(function(F,n){
+  var b=fontButton(F);b.onclick=function(){font=F;show(false)};document.getElementById("fonts").appendChild(b);
+  var c=document.createElement("button");c.dataset.n=n;setFont(c,F);c.setAttribute("aria-label",F.nm);
+  c.onclick=function(){font=F;show(false)};document.getElementById("cmp").appendChild(c);
+});
+var g=document.getElementById("grid");
+LETTERS.forEach(function(L,k){var b=document.createElement("button");b.dataset.k=k;b.textContent=L[0]+L[0].toLowerCase();
+  b.onclick=function(){i=seq.indexOf(k);show(true)};g.appendChild(b)});
+(function(){var x0=null,y0=0,c=document.getElementById("card");
+  c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();step(dx<0?1:-1)}x0=null});})();
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+build();
+if(st.at){var k=LETTERS.findIndex(function(L){return L[0]===st.at});if(k>=0)i=seq.indexOf(k)}
+show(false);
+</script>
+</body>
+</html>
