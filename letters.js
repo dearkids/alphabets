@@ -35,7 +35,10 @@ var FONTS=[
  {id:"book",  nm:"Book",   f:"'EB Garamond',Georgia,serif",     w:600,s:"italic",k:.88, wk:1.05,ic:"a"},
  {id:"hand",  nm:"Hand",   f:"'Patrick Hand',cursive",          w:400,s:"normal",k:.86, wk:1.1, ic:"k"},
  {id:"joined",nm:"Joined", f:"'Playwrite IN',cursive",          w:400,s:"normal",k:.56, wk:.62, ic:"f"},
- {id:"brush", nm:"Brush",  f:"'Pacifico',cursive",              w:400,s:"normal",k:.64, wk:.75, ic:"G"}];
+ {id:"brush", nm:"Brush",  f:"'Pacifico',cursive",              w:400,s:"normal",k:.64, wk:.75, ic:"G"},
+ {id:"corinthia",nm:"Corinthia",f:"'Corinthia',cursive",         w:700,s:"normal",k:1,   wk:1.25,ic:"Q"},
+ {id:"sevillana",nm:"Sevillana",f:"'Sevillana',cursive",         w:400,s:"normal",k:.72, wk:.9,  ic:"B"},
+ {id:"allison",nm:"Allison",f:"'Allison',cursive",               w:400,s:"normal",k:.8,  wk:1.15,ic:"K"}];
 function setFont(el,F,px){el.style.fontFamily=F.f;el.style.fontWeight=F.w;el.style.fontStyle=F.s;if(px)el.style.fontSize=Math.round(px*F.k)+"px"}
 function fontButton(F){
   var b=document.createElement("button");b.className="fbtn";b.dataset.id=F.id;b.setAttribute("aria-label",F.nm+" letters");
